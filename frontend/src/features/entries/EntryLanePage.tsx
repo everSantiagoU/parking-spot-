@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router'
 import { ROUTES } from '../../app/router/routes'
 import { ApiError } from '../../services/httpClient'
 import { registerManualEntry } from './entriesApi'
+import { PlateCamera } from './PlateCamera'
 
 export function EntryLanePage() {
   const initial = useLocation().state?.plate
@@ -72,6 +73,7 @@ export function EntryLanePage() {
         </div>
       )}
       {error && <p role="alert" className="mt-4 text-rose-300">{error}</p>}
+      <PlateCamera />
     </section>
   )
 }
