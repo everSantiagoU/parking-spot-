@@ -41,14 +41,14 @@ $env:Path = "$env:JAVA_HOME\bin;$env:Path"
 
 | Grupo | Necesita Docker | Clases | Pruebas | Base de datos |
 |---|---|---|---|---|
-| Unitarias (dominio y aplicación) | No | 23 | 127 | Ninguna |
+| Unitarias (dominio y aplicación) | No | 24 | 130 | Ninguna |
 | Integración sin Docker | No | 10 | 129 | H2 en modo PostgreSQL (9 clases) o ninguna (`PlateReadingControllerTest`, `@WebMvcTest`) |
 | **Integración con Testcontainers** | **Sí** | **9** | **87** | **PostgreSQL 16 real, con las migraciones Flyway V1-V4** |
-| **Total backend** | | **42** | **343** | |
+| **Total backend** | | **43** | **346** | |
 
 Las 9 clases que necesitan Docker son `AcademicScenariosTest`, `AdministrationApiTest`, `ChargeApiTest`, `DatabaseMigrationTest`, `ExitApiTest`, `HistoryApiTest`, `ParkingConfigurationApiTest`, `PassApiTest` y `PaymentApiTest`.
 
-**Si Docker está apagado**, esas suites **se omiten** (`@Testcontainers(disabledWithoutDocker = true)`) y el build sigue en verde. Como Maven cuenta cada método parametrizado omitido como una sola prueba, el resumen dice `Tests run: 336, …, Skipped: 80`, no 87. Se ejecutan las 256 pruebas sin Docker y se omiten 80 métodos, que equivalen a 87 casos. Para la evidencia completa hay que **encender Docker antes** de `mvn verify` y comprobar que el resumen final diga `Tests run: 343` y `Skipped: 0`.
+**Si Docker está apagado**, esas suites **se omiten** (`@Testcontainers(disabledWithoutDocker = true)`) y el build sigue en verde. Como Maven cuenta cada método parametrizado omitido como una sola prueba, el resumen dice `Tests run: 339, …, Skipped: 80`, no 87. Se ejecutan las 259 pruebas sin Docker y se omiten 80 métodos, que equivalen a 87 casos. Para la evidencia completa hay que **encender Docker antes** de `mvn verify` y comprobar que el resumen final diga `Tests run: 346` y `Skipped: 0`.
 
 Comprobación rápida de Docker:
 
@@ -85,6 +85,6 @@ El workflow `.github/workflows/ci.yml` (HU-24) ejecuta `mvn -B -ntp verify` y la
 
 | Suite | Comando | Resultado esperado |
 |---|---|---|
-| Backend con Docker | `mvn -f backend/pom.xml clean verify` | `Tests run: 343, Failures: 0, Errors: 0, Skipped: 0` y `BUILD SUCCESS` |
-| Backend sin Docker | igual | `Tests run: 336, Failures: 0, Errors: 0, Skipped: 80` y `BUILD SUCCESS` (las suites con Testcontainers se omiten) |
+| Backend con Docker | `mvn -f backend/pom.xml clean verify` | `Tests run: 346, Failures: 0, Errors: 0, Skipped: 0` y `BUILD SUCCESS` |
+| Backend sin Docker | igual | `Tests run: 339, Failures: 0, Errors: 0, Skipped: 80` y `BUILD SUCCESS` (las suites con Testcontainers se omiten) |
 | Frontend | `npm test` (en `frontend/`) | `Test Files 12 passed (12)` y `Tests 73 passed (73)` |

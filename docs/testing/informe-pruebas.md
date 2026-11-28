@@ -2,34 +2,34 @@
 
 | Dato | Valor |
 |---|---|
-| Fecha de ejecución | 27/11/2026 |
-| Rama | `feature/HU-23-pruebas-unitarias-integracion` (desde `develop` en `dd13827`) |
+| Fecha de ejecución | 28/11/2026 |
+| Rama | `feature/HU-23-pruebas-unitarias-integracion` (desde `develop` en `dd13827`, actualizada con `develop` en `ff82c2c`, que ya incluye el PR #50 de la HU-22) |
 | Entorno | Windows 11, JDK 21.0.12 (Corretto), Maven 3.9.16, Node 24.20 / npm 11.19, Docker Engine 29.5.3, PostgreSQL 16 (Testcontainers 1.21.4) |
 | Comandos | `mvn -f backend/pom.xml clean verify` (Docker encendido) y `npm test` en `frontend/` ([cómo ejecutar](ejecucion-pruebas.md)) |
-| Evidencia | `backend/target/surefire-reports/`, reporte JSON de Vitest y el [catálogo de resultados](catalogo-resultados.md), con los 416 casos y su estado |
+| Evidencia | `backend/target/surefire-reports/`, reporte JSON de Vitest y el [catálogo de resultados](catalogo-resultados.md), con los 419 casos y su estado |
 
 ## 1. Resumen
 
 | Suite | Tipo | Necesita Docker | Clases o archivos | Pruebas | Aprobadas | Fallidas | Omitidas |
 |---|---|---|---|---|---|---|---|
-| Backend · unitarias | Dominio y aplicación, sin Spring ni base de datos (CA-01) | No | 23 | 127 | 127 | 0 | 0 |
+| Backend · unitarias | Dominio y aplicación, sin Spring ni base de datos (CA-01) | No | 24 | 130 | 130 | 0 | 0 |
 | Backend · integración sin Docker | API con MockMvc y seguridad real, H2 en modo PostgreSQL (CA-02, CA-03) | No | 10 | 129 | 129 | 0 | 0 |
 | Backend · integración con Testcontainers | API y persistencia sobre PostgreSQL 16 con Flyway V1-V4 (CA-02, CA-03, CA-06) | **Sí** | 9 | 87 | 87 | 0 | 0 |
-| **Backend total** | | | **42** | **343** | **343** | **0** | **0** |
+| **Backend total** | | | **43** | **346** | **346** | **0** | **0** |
 | Frontend | Páginas y clientes HTTP con Vitest + jsdom (CA-04) | No | 12 | 73 | 73 | 0 | 0 |
-| **Total** | | | **54** | **416** | **416** | **0** | **0** |
+| **Total** | | | **55** | **419** | **419** | **0** | **0** |
 
-Salida de Maven: `Tests run: 343, Failures: 0, Errors: 0, Skipped: 0` · `BUILD SUCCESS` · `Total time: 01:18 min`.
+Salida de Maven: `Tests run: 346, Failures: 0, Errors: 0, Skipped: 0` · `BUILD SUCCESS` · `Total time: 02:07 min`.
 Salida de Vitest: `Test Files 12 passed (12)` · `Tests 73 passed (73)`.
 
 ### Aporte de la HU-23
 
 | | Antes | Después | Nuevas |
 |---|---|---|---|
-| Backend | 236 (173 sin Docker + 63 con Testcontainers) | 343 | **107** en 5 clases: `AcademicScenariosTest` (7), `ParkingConfigurationApiTest` (17), `SecurityMatrixTest` (47), `PlatformApiTest` (28) y `TimeSlotScheduleTest` (8) |
+| Backend | 239: 236 de `develop` en `dd13827` (173 sin Docker + 63 con Testcontainers) más 3 de `LatestEntryServiceTest`, que llegaron con el PR #50 (HU-22) | 346 | **107** en 5 clases: `AcademicScenariosTest` (7), `ParkingConfigurationApiTest` (17), `SecurityMatrixTest` (47), `PlatformApiTest` (28) y `TimeSlotScheduleTest` (8) |
 | Frontend | 54 en 8 archivos | 73 en 12 archivos | **19** en 4 archivos: `LoginPage` (6), `ParkingConfigurationPage` (6), `ClassifyVehiclePage` (2) y `EntryLanePage` (5). Además, el soporte `tests/support/testApp.tsx` |
 
-No se modificó código de producción ni dependencias de la aplicación. Tampoco se tocaron los 19 archivos del PR #50 (HU-22). El único cambio de build es el reporte de cobertura (sección 1.1).
+No se modificó código de producción ni dependencias de la aplicación. Tampoco se tocaron los 19 archivos del PR #50 (HU-22). Después de que ese PR entró a `develop`, se fusionó `develop` en esta rama sin conflictos y todas las pruebas siguieron aprobadas sin cambios: la refactorización SOLID conservó el comportamiento y el contrato HTTP. El único cambio de build es el reporte de cobertura (sección 1.1).
 
 ### 1.1 Cobertura del backend (JaCoCo)
 
@@ -37,12 +37,12 @@ No se modificó código de producción ni dependencias de la aplicación. Tampoc
 
 | Capa | Líneas cubiertas | Ramas cubiertas |
 |---|---|---|
-| `domain` | 98,8 % (253/256) | 94,7 % (72/76) |
-| `application` | 97,4 % (259/266) | 92,2 % (71/77) |
-| `infrastructure` | 94,4 % (679/719) | 74,6 % (129/173) |
-| **Total** (152 clases) | **95,8 % (1.192/1.244)** | **83,4 % (272/326)** |
+| `domain` | 98,8 % (257/260) | 94,7 % (72/76) |
+| `application` | 97,4 % (266/273) | 90,9 % (70/77) |
+| `infrastructure` | 94,1 % (683/726) | 74,0 % (128/173) |
+| **Total** (156 clases) | **95,6 % (1.207/1.262)** | **82,8 % (270/326)** |
 
-Corrida del 27/11/2026 con Docker encendido. Sin Docker, la cobertura baja porque no se ejecutan las suites de Testcontainers. Entre corridas puede variar unas décimas, porque las pruebas de concurrencia recorren caminos distintos según el orden en que terminan los hilos. La clase menos cubierta es `CreateAccount` (0 %), la consola interactiva de alta de cuentas de la HU-06. Las ramas de infraestructura que faltan son sobre todo manejadores de error poco frecuentes (por ejemplo, en `ChargeErrorHandler` y `OccupancyController`).
+Corrida del 28/11/2026 con Docker encendido, ya con la HU-22 fusionada. Sin Docker, la cobertura baja porque no se ejecutan las suites de Testcontainers. Entre corridas puede variar unas décimas, porque las pruebas de concurrencia recorren caminos distintos según el orden en que terminan los hilos. La clase menos cubierta es `CreateAccount` (0 %), la consola interactiva de alta de cuentas de la HU-06. Las ramas de infraestructura que faltan son sobre todo manejadores de error poco frecuentes (por ejemplo, en `ChargeErrorHandler` y `OccupancyController`).
 
 ## 2. Casos de prueba
 
@@ -114,7 +114,7 @@ Tipo: ✔ = escenario positivo (éxito); ✘ = escenario negativo (error o recha
 | HU-28-CA03 | 28 | CA-02, CA-03, CA-06 | ✔ | Swagger UI, `/v3/api-docs` y los 20 endpoints REST | Públicos y documentados con respuestas | Igual | ✅ | `PlatformApiTest.swaggerYOpenApiPublicos`, `.cadaEndpointEstaDocumentado` (20) |
 | FE-HU12 | 12 | CA-02 | ✘ | El backend rechaza una nocturna mayor | La página muestra el mensaje del 422 y no confirma el guardado | Igual | ✅ | `ParkingConfigurationPage.test` |
 | FE-HU13 | 13 | CA-02, CA-03 | ✘ | El backend responde 409 LLENO | "No hay cupo disponible…" sin "Ingreso autorizado" | Igual | ✅ | `EntryLanePage.test` |
-| CP-HU-23-E01 | 23 | — | ✔ | Ejecutar las suites completas | Todas aprobadas | 416/416 aprobadas | ✅ | Sección 1 |
+| CP-HU-23-E01 | 23 | — | ✔ | Ejecutar las suites completas | Todas aprobadas | 419/419 aprobadas | ✅ | Sección 1 |
 | CP-HU-23-X01 | 23 | — | ✘ | Introducir un error temporal | Una prueba lo detecta | 3 pruebas del backend y 1 del frontend fallaron | ✅ | Sección 4 |
 
 El detalle de los 416 casos ejecutados, con su estado y su tiempo, está en el [catálogo de resultados](catalogo-resultados.md). La relación completa HU → CA → pruebas está en la [matriz de trazabilidad](matriz-trazabilidad.md).
@@ -198,6 +198,6 @@ La alerta "El servidor no confirmó el registro del ingreso." no apareció: sin 
 Observaciones (no son fallos):
 
 1. **La validación de la HU-12 vive en el adaptador de persistencia** (`ParkingConfigurationStore`), no en el dominio, y usa SQL propio de PostgreSQL (`ON CONFLICT`). Por eso solo se puede probar por la API con Testcontainers y no con pruebas unitarias del dominio. El PR #50 (HU-22) mueve los errores a excepciones de dominio y conserva el contrato HTTP (422 `CONFIGURACION_INVALIDA` y 404), así que estas pruebas siguen siendo válidas después de ese PR.
-2. **Docker apagado.** Sin Docker, las 9 suites de Testcontainers (87 casos) se omiten y el build sigue en verde. Se documentó en la [guía de ejecución](ejecucion-pruebas.md) cómo verificar que el resumen diga `Skipped: 0`. El total sin Docker (`Tests run: 336, Skipped: 80`) se calculó a partir de la corrida base, que se hizo con Docker apagado, más los métodos agregados.
+2. **Docker apagado.** Sin Docker, las 9 suites de Testcontainers (87 casos) se omiten y el build sigue en verde. Se documentó en la [guía de ejecución](ejecucion-pruebas.md) cómo verificar que el resumen diga `Skipped: 0`. El total sin Docker (`Tests run: 339, Skipped: 80`) se calculó a partir de la corrida base, que se hizo con Docker apagado, más los métodos agregados.
 3. **Vitest en Windows.** Si la carpeta se abre con la letra de unidad en minúscula (`c:\`), fallan todos los archivos con "Vitest failed to find the runner". Se documentó cómo evitarlo.
 4. **El frontend no usa React Testing Library (RTL).** La subtarea de la issue #33 la menciona, pero el CA-04 pide pruebas "con Vitest". El proyecto no tiene RTL instalado y las pruebas que ya existían usan Vitest + jsdom, montando la aplicación con `createRoot` y `act`. Para no agregar dependencias, las 19 pruebas nuevas siguen ese mismo estilo, con el helper `tests/support/testApp.tsx`: monta la aplicación real con su enrutador, simula el backend por método y ruta, y consulta el DOM por roles accesibles (`role="alert"` y `role="status"`). Si se requiere, se puede agregar `@testing-library/react` como devDependency y migrar el helper, sin cambiar lo que verifica cada prueba.

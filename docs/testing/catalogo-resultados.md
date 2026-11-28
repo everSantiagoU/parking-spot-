@@ -1,10 +1,10 @@
 # Catálogo de resultados de pruebas
 
-Generado a partir de los reportes de la corrida del 27/11/2026: `backend/target/surefire-reports/TEST-*.xml` (`mvn -f backend/pom.xml clean verify`, Docker encendido) y el reporte JSON de Vitest (`npx vitest run --reporter=json`). Cada fila es un caso ejecutado; la columna **Obtenido** es el estado real del reporte.
+Generado a partir de los reportes de la corrida del 27/11/2026: `backend/target/surefire-reports/TEST-*.xml` (`mvn -f backend/pom.xml clean verify`, Docker encendido) y el reporte JSON de Vitest (`npx vitest run --reporter=json`). Cada fila es un caso ejecutado; la columna **Obtenido** es el estado real del reporte. La sección `LatestEntryServiceTest` (3 casos de la HU-22) se agregó con la corrida del 28/11/2026, hecha después de fusionar el PR #50; en esa corrida los 346 casos del backend y los 73 del frontend volvieron a aprobar.
 
 Leyenda de entorno: **Docker** = PostgreSQL 16 aislado con Testcontainers; **H2** = contexto de Spring con H2 en modo PostgreSQL; **Unidad** = sin Spring ni base de datos; **jsdom** = Vitest en navegador simulado.
 
-## Backend (343 casos: 343 aprobados, 0 fallidos, 0 omitidos)
+## Backend (346 casos: 346 aprobados, 0 fallidos, 0 omitidos)
 
 ### AcceptedReadingTest · Unidad · 4 casos
 
@@ -183,6 +183,16 @@ Leyenda de entorno: **Docker** = PostgreSQL 16 aislado con Testcontainers; **H2*
 | valoresPorDefecto | ✅ Aprobado | 0.003 s |
 | totalDePaginas | ✅ Aprobado | 0.002 s |
 | paginacionInvalida | ✅ Aprobado | 0.004 s |
+
+### LatestEntryServiceTest · Unidad · 3 casos
+
+`com.parkingspot.application.LatestEntryServiceTest`
+
+| Caso | Obtenido | Tiempo |
+|---|---|---|
+| operadorSinSedeEsRechazado | ✅ Aprobado | 0.007 s |
+| devuelveLaUltimaPlacaDeLaSedeDelOperador | ✅ Aprobado | 0.006 s |
+| sinIngresosDevuelveVacio | ✅ Aprobado | 0.005 s |
 
 ### OperatingDayCalculatorTest · Unidad · 7 casos
 

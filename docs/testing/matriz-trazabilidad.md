@@ -235,7 +235,7 @@ Convenciones: 🐳 = necesita Docker (Testcontainers, PostgreSQL real). ★ = pr
 ### HU-23 · Pruebas unitarias y de integración
 | CA | Evidencia |
 |---|---|
-| CA-01 Unitarias del dominio | 23 clases y 127 pruebas sin Spring ni base de datos ([informe](informe-pruebas.md#1-resumen)) |
+| CA-01 Unitarias del dominio | 24 clases y 130 pruebas sin Spring ni base de datos ([informe](informe-pruebas.md#1-resumen)) |
 | CA-02 API | 19 clases de integración, incluidas `SecurityMatrixTest` y `PlatformApiTest` |
 | CA-03 Persistencia | `DatabaseMigrationTest` y las suites 🐳 y H2 de integridad, unicidad y rollback |
 | CA-04 Frontend | 12 archivos y 73 pruebas con Vitest |
