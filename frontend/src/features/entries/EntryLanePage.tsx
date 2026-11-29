@@ -13,6 +13,13 @@ export function EntryLanePage() {
   const [pending, setPending] = useState(false)
   const submitting = useRef(false)
 
+  function updatePlate(value: string) {
+    if (submitting.current) return
+    setPlate(value.toUpperCase())
+    setRegisteredPlate('')
+    setError('')
+  }
+
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (submitting.current || registeredPlate || !plate.trim()) return
@@ -38,7 +45,7 @@ export function EntryLanePage() {
     <section className="max-w-xl">
       <Link to={ROUTES.operator} className="text-teal-300 hover:underline">Volver al panel</Link>
       <h1 className="mt-4 text-3xl font-bold tracking-tight">Carril de entrada</h1>
-      <p className="mt-2 text-slate-300">Digita la placa del vehículo que está entrando a la sede.</p>
+      <p className="mt-2 text-slate-300">Digita la placa o captúrala con la cámara. Revisa el campo antes de registrar el ingreso.</p>
       <form className="mt-6 flex flex-wrap items-end gap-3" onSubmit={submit}>
         <label className="flex flex-col gap-2 font-medium" htmlFor="entry-plate">
           Placa
@@ -49,11 +56,7 @@ export function EntryLanePage() {
             required
             disabled={pending}
             value={plate}
-            onChange={(event) => {
-              setPlate(event.target.value.toUpperCase())
-              setRegisteredPlate('')
-              setError('')
-            }}
+            onChange={(event) => updatePlate(event.target.value)}
             className="w-40 rounded-lg border border-slate-600 bg-slate-800 px-3 py-2 uppercase"
           />
         </label>
@@ -73,7 +76,7 @@ export function EntryLanePage() {
         </div>
       )}
       {error && <p role="alert" className="mt-4 text-rose-300">{error}</p>}
-      <PlateCamera />
+      <PlateCamera onCandidate={updatePlate} />
     </section>
   )
 }

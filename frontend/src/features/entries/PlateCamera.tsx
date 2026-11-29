@@ -1,7 +1,7 @@
 import { usePlateCamera } from './usePlateCamera'
 
-export function PlateCamera() {
-  const camera = usePlateCamera()
+export function PlateCamera({ onCandidate }: { onCandidate: (plate: string) => void }) {
+  const camera = usePlateCamera(onCandidate)
   const visible = camera.phase === 'preview' || camera.phase === 'reading'
 
   return (
