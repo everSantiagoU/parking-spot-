@@ -13,6 +13,12 @@ Monorepo del sistema académico Parking Spot. El repositorio contiene un monolit
 
 Consulta los README de `backend/` y `frontend/` para trabajar en cada parte por separado. Para iniciar sesión con HU-06, prepara el esquema de HU-05 y crea una cuenta por rol según el [README del backend](backend/README.md#preparar-postgresql-y-crear-cuentas-de-prueba).
 
+## Manuales
+
+- [Manual de instalación y ejecución](docs/manuals/manual-instalacion.md)
+- [Manual del operador](docs/manuals/manual-operador.md)
+- [Manual del administrador](docs/manuals/manual-administrador.md)
+
 ## Alcance de HU-20
 
 El administrador puede consultar «Eventos y cobros» y filtrar por placa, fechas y estado de cobro. Para cerrar HU-20 completa queda pendiente el acceso del operador al historial.
