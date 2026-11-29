@@ -154,7 +154,7 @@ describe('cámara del carril de entrada', () => {
     await click('Capturar')
     expect(drawImage).toHaveBeenCalledWith(video, expect.closeTo(328), 120, 480, 180, 0, 0, 480, 180)
     expect(container.querySelector('[role="status"]')?.textContent).toContain(`Placa candidata ${plate}`)
-    expect(input.value).toBe('XYZ789')
+    expect(input.value).toBe(plate)
     expect(button('Registrar ingreso').disabled).toBe(false)
     expect(fetchMock.mock.calls).toEqual([[expect.stringMatching(/\.gz(?:\?|$)/), { signal: expect.any(AbortSignal) }]])
     expect(workers[0].postMessage.mock.calls.map(([packet]) => packet.action)).toEqual([
@@ -186,6 +186,7 @@ describe('cámara del carril de entrada', () => {
 
     await act(async () => failedRead.resolve({ text }))
     expect(container.querySelector('[role="alert"]')?.textContent).toContain('vuelve a capturar')
+    expect(container.querySelector<HTMLInputElement>('#entry-plate')?.value).toBe('XYZ789')
     expect(button('Capturar').disabled).toBe(false)
     await click('Capturar')
     expect(container.textContent).toContain('Placa candidata ABC12D')

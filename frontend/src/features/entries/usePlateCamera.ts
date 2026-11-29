@@ -30,7 +30,7 @@ function cameraError(error: unknown) {
   return 'No se pudo abrir la cámara. Comprueba que esté disponible o digita la placa.'
 }
 
-export function usePlateCamera() {
+export function usePlateCamera(onCandidate: (plate: string) => void) {
   const videoRef = useRef<HTMLVideoElement>(null)
   const guideRef = useRef<HTMLDivElement>(null)
   const current = useRef<CameraSession | null>(null)
@@ -150,8 +150,12 @@ export function usePlateCamera() {
         plate = normalizePlateCandidate(await session.ocr.recognize(image))
       }
       if (current.current !== session) return
-      if (plate) setCandidate(plate)
-      else setError('No se reconoció una placa válida. Alinea la placa y vuelve a capturar.')
+      if (plate) {
+        setCandidate(plate)
+        onCandidate(plate)
+      } else {
+        setError('No se reconoció una placa válida. Alinea la placa y vuelve a capturar.')
+      }
     } catch {
       if (current.current === session) {
         session.ocr?.dispose()
