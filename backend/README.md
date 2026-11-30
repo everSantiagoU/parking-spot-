@@ -30,7 +30,7 @@ curl http://localhost:8080/v3/api-docs
 
 Swagger UI está en `http://localhost:8080/swagger-ui/index.html` (`/swagger-ui.html` redirige allí). La respuesta de salud esperada en una aplicación sana contiene `"status":"UP"`.
 
-El esquema OpenAPI incluye `POST /api/v1/vehicles/classify` y describe `GET /actuator/health` a partir del endpoint real de Actuator. Su estado normal responde HTTP 200; con la configuración predeterminada, `DOWN` y `OUT_OF_SERVICE` responden HTTP 503. Springdoc también incluye `GET /actuator`, la ruta de enlaces de Actuator. El esquema de la respuesta de salud se mantiene genérico porque Actuator puede variar su contenido según la configuración y los indicadores disponibles.
+El esquema OpenAPI incluye las operaciones de negocio, como `POST /api/v1/vehicles/classify`. Consulta la salud del backend directamente en `GET /actuator/health`. El estado normal responde HTTP 200 y los estados `DOWN` y `OUT_OF_SERVICE` responden HTTP 503 con la configuración predeterminada.
 
 Para compilar sin ejecutar pruebas:
 
@@ -70,7 +70,7 @@ Las migraciones están en `src/main/resources/db/migration` y se aplican solas a
 
 Nunca modifique una migración ya aplicada: cree una nueva (`V3__descripcion.sql`). El diccionario de datos está en `docs/architecture/modelo-datos.md`. `/actuator/health` muestra el componente `db`, así que responde `DOWN` (HTTP 503) si la base no está disponible.
 
-Springdoc publica `/v3/api-docs` y Swagger UI en el mismo puerto. `springdoc.show-actuator=true` incorpora los endpoints de Actuator al esquema; la exposición HTTP de Actuator sigue limitada a `health` en `application.yml` (además de la ruta raíz de enlaces propia de Actuator). 
+Springdoc publica `/v3/api-docs` y Swagger UI en el mismo puerto. `springdoc.show-actuator=false` excluye del esquema las rutas de monitoreo de Actuator.
 
 ## Autenticación y roles (HU-06)
 

@@ -39,7 +39,7 @@ management:
       # Muestra el estado de cada componente (por ejemplo, "db") sin datos sensibles.
       show-components: always
 springdoc:
-  show-actuator: true
+  show-actuator: false
 parking:
   # Zona horaria del día operativo (HU-15).
   time-zone: ${TZ:America/Bogota}

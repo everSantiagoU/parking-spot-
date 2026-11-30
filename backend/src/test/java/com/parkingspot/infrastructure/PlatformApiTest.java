@@ -39,7 +39,9 @@ class PlatformApiTest {
         mvc.perform(get("/swagger-ui/index.html")).andExpect(status().isOk());
         mvc.perform(get("/v3/api-docs")).andExpect(status().isOk())
                 .andExpect(jsonPath("$.openapi").exists())
-                .andExpect(jsonPath("$.info.title").value("Parking Spot API"));
+                .andExpect(jsonPath("$.info.title").value("Parking Spot API"))
+                .andExpect(jsonPath("$.paths['/actuator']").doesNotExist())
+                .andExpect(jsonPath("$.paths['/actuator/health']").doesNotExist());
     }
 
     @ParameterizedTest(name = "{0} {1} está documentado")
